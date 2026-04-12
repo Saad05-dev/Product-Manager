@@ -5,10 +5,35 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import HomeScreen from './screens/HomeScreens';
 import FavorisScreen from './screens/FavorisScreen';
+import { initDB } from './database/db'; 
+import { useEffect, useState } from 'react';
+import { ActivityIndicator } from 'react-native';
 
 const Tab = createBottomTabNavigator();
 
-export default function App() {
+export default function App() 
+{
+  const [dbReady, setDbReady] = useState(false);
+
+  useEffect(() => {
+    async function setup()
+    {
+      await initDB();
+      setDbReady(true);
+    }
+    setup();
+  }, []);
+
+  if(!dbReady)
+  {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" />
+        <Text>Loading database...</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Text>Open up App.js to start working on your app!</Text>
