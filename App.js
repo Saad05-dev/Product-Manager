@@ -4,7 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import HomeScreen from './screens/HomeScreens';
-import FavorisScreen from './screens/FavorisScreen';
+import FavoritesScreen from './screens/FavoritesScreen';
 import { initDB } from './database/db'; 
 import { useEffect, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
@@ -47,7 +47,7 @@ export default function App()
             },
       })}>
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Favorite" component={FavorisScreen} />   
+      <Tab.Screen name="Favorite" component={FavoritesScreen} />   
       </Tab.Navigator>
     </NavigationContainer>
   );

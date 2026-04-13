@@ -109,7 +109,7 @@ Scan the QR code shown in the terminal using the **Expo Go** app.
 ## 🗄️ Database Schema
 
 ```sql
-CREATE TABLE IF NOT EXISTS produits (
+CREATE TABLE IF NOT EXISTS products (
   id INTEGER PRIMARY KEY,
   title TEXT,
   price REAL,
